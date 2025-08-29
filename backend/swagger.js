@@ -4,12 +4,17 @@ const options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'My Express API',
+      title: 'Company Website Template API',
       version: '1.0.0',
-      description: 'A simple Express API documented with Swagger',
-    }
+      description:
+        'Express backend providing content endpoints for a professional company website template with a contact submission handler.',
+    },
+    servers: [
+      { url: 'http://localhost:3000' },
+    ],
   },
-  apis: ['./src/routes/*.js'], // Path to the API docs
+  // Include all route files for documentation
+  apis: ['./src/routes/*.js'],
 };
 
 const swaggerSpec = swaggerJSDoc(options);

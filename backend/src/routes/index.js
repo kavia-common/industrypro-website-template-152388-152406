@@ -1,13 +1,21 @@
 const express = require('express');
 const healthController = require('../controllers/health');
+const contentRoutes = require('./content');
 
 const router = express.Router();
-// Health endpoint
+
+/**
+ * @swagger
+ * tags:
+ *   - name: Health
+ *     description: Health and monitoring endpoints
+ */
 
 /**
  * @swagger
  * /:
  *   get:
+ *     tags: [Health]
  *     summary: Health endpoint
  *     responses:
  *       200:
@@ -31,5 +39,8 @@ const router = express.Router();
  *                   example: development
  */
 router.get('/', healthController.check.bind(healthController));
+
+// Mount content endpoints under /api
+router.use('/api', contentRoutes);
 
 module.exports = router;
